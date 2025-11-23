@@ -1,0 +1,115 @@
+@import '@rainbow-me/rainbowkit/styles.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Sistema de diseño: Paleta del logo */
+    /* Primarios */
+    /* Turquesa: #1BA6A4 (RGB: 27, 166, 164) - HSL: 178, 72%, 38% */
+    /* Rosa coral: #F47B89 (RGB: 244, 123, 137) - HSL: 352, 87%, 72% */
+    /* Secundario */
+    /* Azul oscuro: #006A8E (RGB: 0, 106, 142) - HSL: 197, 100%, 28% */
+    /* Neutros */
+    /* Blanco: #FFFFFF */
+    /* Negro: #000000 */
+    /* Gris suave: #F5F5F5 (RGB: 245, 245, 245) - HSL: 0, 0%, 96% */
+
+    --border: 178 20% 85%;
+    --input: 178 10% 95%;
+    --ring: 178 72% 50%;
+
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    /* Primary: Turquesa */
+    --primary: 178 72% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Azul oscuro */
+    --secondary: 197 100% 28%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted: Gris suave */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent: Rosa coral */
+    --accent: 352 87% 72%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-normal;
+    font-family: var(--font-poppins), sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+/* Utilidades personalizadas para el diseño */
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  
+  .shadow-soft-hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Personalización de RainbowKit */
+/* Sobrescribir estilos para que coincidan con el tema de la app */
+[data-rk] {
+  /* Botón principal de conexión */
+  --rk-colors-accentColor: hsl(178, 72%, 38%) !important;
+  --rk-colors-accentColorForeground: hsl(0, 0%, 100%) !important;
+  
+  /* Hover del botón */
+  --rk-colors-connectButtonBackground: hsl(178, 72%, 38%) !important;
+  --rk-colors-connectButtonBackgroundHover: hsl(178, 72%, 45%) !important;
+  
+  /* Modal */
+  --rk-colors-modalBackground: hsl(0, 0%, 100%) !important;
+  --rk-colors-modalBorder: hsl(178, 20%, 85%) !important;
+  
+  /* Botones secundarios */
+  --rk-colors-actionButtonBorder: hsl(178, 20%, 85%) !important;
+  --rk-colors-actionButtonBorderMobile: hsl(178, 20%, 85%) !important;
+  
+  /* Bordes redondeados */
+  --rk-radii-connectButton: 9999px !important;
+  --rk-radii-modal: 1rem !important;
+  --rk-radii-menuButton: 1rem !important;
+}
+
+/* Estilos específicos para el botón Connect */
+button[data-rk] {
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+button[data-rk]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(27, 166, 164, 0.3);
+}
